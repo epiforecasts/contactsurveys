@@ -13,8 +13,7 @@ three are where it breaks.
    This also regenerates `R/globals.R` via roxyglobals — never edit that file by
    hand
 3. Run `lintr::lint_package()` to check for style issues (fix any in files you
-   modified). Formatting is air's job, not yours — `air.yaml` suggests it on the
-   PR
+   modified)
 4. Add a news entry to NEWS.md under the development version for any user-visible
    change, referencing the issue it closes
 5. Add tests for bug fixes (regression tests) or new features where appropriate
