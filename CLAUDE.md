@@ -9,13 +9,16 @@ conventions below exist because those three are where it breaks.
 
 ### Before committing
 
-1.  Run `devtools::test()` to ensure all tests pass
-2.  Run `devtools::document()` to regenerate documentation from roxygen
-    comments. This also regenerates `R/globals.R` via roxyglobals —
-    never edit that file by hand
+1.  Run
+    [`devtools::test()`](https://devtools.r-lib.org/reference/test.html)
+    to ensure all tests pass
+2.  Run
+    [`devtools::document()`](https://devtools.r-lib.org/reference/document.html)
+    to regenerate documentation from roxygen comments. This also
+    regenerates `R/globals.R` via roxyglobals — never edit that file by
+    hand
 3.  Run `lintr::lint_package()` to check for style issues (fix any in
-    files you modified). Formatting is air’s job, not yours — `air.yaml`
-    suggests it on the PR
+    files you modified)
 4.  Add a news entry to NEWS.md under the development version for any
     user-visible change, referencing the issue it closes
 5.  Add tests for bug fixes (regression tests) or new features where
