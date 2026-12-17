@@ -43,6 +43,17 @@
   and served until `overwrite = TRUE` was passed
   ([\#161](https://github.com/epiforecasts/contactsurveys/issues/161)).
 
+- [`get_citation()`](http://epiforecasts.io/contactsurveys/reference/get_citation.md)
+  now errors when Zenodo answers with an error instead of a citation,
+  for example because its rate limit was reached. Previously the error
+  came back as the “citation”: either the exception object returned by
+  zen4R when the record could not be fetched, or the JSON body of the
+  reply when the citation request itself failed, since zen4R does not
+  check its status. A rate limit or server error is signalled with the
+  same `contactsurveys_transient_error` class as in
+  [`download_survey()`](http://epiforecasts.io/contactsurveys/reference/download_survey.md)
+  ([\#165](https://github.com/epiforecasts/contactsurveys/issues/165)).
+
 - Added a package logo.
 
 ## contactsurveys 0.2.0

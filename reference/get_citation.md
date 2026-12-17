@@ -38,7 +38,10 @@ get_citation(
 ## Value
 
 A character string containing the citation in the requested style. For
-`"bibtex"` style, returns an object of class `"csbib"`.
+`"bibtex"` style, returns an object of class `"csbib"`. If Zenodo
+answers with an error instead of a citation, for example because its
+rate limit was reached, `get_citation()` errors rather than returning
+the error as if it were a citation.
 
 ## Examples
 
@@ -47,7 +50,7 @@ A character string containing the citation in the requested style. For
 polymod_doi <- "https://doi.org/10.5281/zenodo.3874557"
 get_citation(polymod_doi)
 #> ℹ Fetching citation
-#> ✔ Citation fetched! [892ms]
+#> ✔ Citation fetched! [3.9s]
 #> 
 #> @dataset{joel_mossong_2020_3874557,
 #>   author       = {Joël Mossong and

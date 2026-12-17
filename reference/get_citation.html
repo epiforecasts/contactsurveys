@@ -76,7 +76,10 @@ the screen? Default is TRUE.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A character string containing the citation in the requested style.
-For <code>"bibtex"</code> style, returns an object of class <code>"csbib"</code>.</p>
+For <code>"bibtex"</code> style, returns an object of class <code>"csbib"</code>. If Zenodo
+answers with an error instead of a citation, for example because its rate
+limit was reached, <code>get_citation()</code> errors rather than returning the error
+as if it were a citation.</p>
     </div>
 
     <div class="section level2">
@@ -85,7 +88,7 @@ For <code>"bibtex"</code> style, returns an object of class <code>"csbib"</code>
 <span class="r-in"><span><span class="va">polymod_doi</span> <span class="op">&lt;-</span> <span class="st">"https://doi.org/10.5281/zenodo.3874557"</span></span></span>
 <span class="r-in"><span><span class="fu">get_citation</span><span class="op">(</span><span class="va">polymod_doi</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Fetching citation</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Citation fetched! <span style="color: #B2B2B2;">[892ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Citation fetched! <span style="color: #B2B2B2;">[3.9s]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> @dataset{joel_mossong_2020_3874557,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   author       = {Joël Mossong and</span>
