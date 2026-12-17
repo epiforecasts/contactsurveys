@@ -36,7 +36,7 @@ contactsurveys_dir()
 ## Override with an environment variable:
 Sys.setenv(CONTACTSURVEYS_HOME = tempdir())
 contactsurveys_dir()
-#> [1] "/tmp/RtmpMKvmBF"
+#> [1] "/tmp/Rtmpys5aYo"
 ## Unset
 Sys.unsetenv("CONTACTSURVEYS_HOME")
 ```

@@ -1,10 +1,10 @@
 # Get citation from a DOI
 
-This is a wrapper around
-[`zen4R::get_citation()`](https://rdrr.io/pkg/zen4R/man/get_citation.html)
-with a couple of smaller changes. Firstly, it silences output from
+Fetches the citation of a Zenodo record in the requested style. It makes
+the same requests as
 [`zen4R::get_citation()`](https://rdrr.io/pkg/zen4R/man/get_citation.html),
-secondly the default citation style is "apa".
+without its messages, and errors when Zenodo answers either request with
+an error.
 
 ## Usage
 
@@ -50,7 +50,7 @@ the error as if it were a citation.
 polymod_doi <- "https://doi.org/10.5281/zenodo.3874557"
 get_citation(polymod_doi)
 #> ℹ Fetching citation
-#> ✔ Citation fetched! [3.9s]
+#> ✔ Citation fetched! [1.4s]
 #> 
 #> @dataset{joel_mossong_2020_3874557,
 #>   author       = {Joël Mossong and
