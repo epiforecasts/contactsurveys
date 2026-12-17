@@ -45,24 +45,41 @@ get_citation <- function(
 
   style <- rlang::arg_match(style)
 
-  # this is what zen4R::get_citation() does, split so that each of its two
-  # Zenodo requests can be checked: it returns the error of the first and the
-  # reply body of the second, whatever the status, as if they were a citation
+  # zen4R::get_citation() returns the error of the record request, and the
+  # body of the citation request whatever its status, as if either were a
+  # citation; doing both requests here lets each be checked
   record <- suppressMessages(fetch_record(doi))
   check_zenodo_request_succeeded(record, doi, call = rlang::current_env())
-  doi_citation <- suppressMessages(record$getCitation(style = style))
-  check_citation_is_returned(
-    doi_citation,
-    style,
-    doi,
-    call = rlang::current_env()
-  )
+  response <- request_citation(record, style)
+  check_citation_response(response, doi, call = rlang::current_env())
+  doi_citation <- httr::content(response, as = "text", encoding = "UTF-8")
 
   # add nicer print method for bibtex citation
   if (style == "bibtex") {
     class(doi_citation) <- c("csbib", class(doi_citation))
   }
   doi_citation
+}
+
+#' Requests a citation of a Zenodo record
+#'
+#' The same request as `ZenodoRecord$getCitation()` in zen4R, which returns
+#' only the body of the reply and so hides its status.
+#'
+#' @param record A `ZenodoRecord`, as [fetch_record()] returns it.
+#' @param style A string, the citation style.
+#' @return The [httr::response()] to the request.
+#' @keywords internal
+request_citation <- function(record, style) {
+  accept <- if (style == "bibtex") {
+    "application/x-bibtex" # nolint: nonportable_path_linter.
+  } else {
+    "text/x-bibliography" # nolint: nonportable_path_linter.
+  }
+  httr::GET(
+    paste0(record$links$self, "?style=", style),
+    httr::accept(accept)
+  )
 }
 
 #' Print a csbib citation
