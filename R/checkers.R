@@ -150,53 +150,36 @@ check_zenodo_request_succeeded <- function(
   }
 }
 
-is_citation_text <- function(reply_text, style) {
-  nzchar(reply_text) &&
-    !startsWith(reply_text, "{") &&
-    (style != "bibtex" || startsWith(reply_text, "@"))
-}
-
 # Zenodo's error replies are JSON, e.g. {"message":"133 per 1 minute",
 # "status":429}; anything else (an HTML gateway page, an empty reply) has no
-# message or status to report
-zenodo_error_reply <- function(reply_text) {
+# message to report
+zenodo_error_message <- function(reply_text) {
   reply <- NULL
-  if (startsWith(reply_text, "{")) {
+  if (startsWith(trimws(reply_text), "{")) {
     reply <- tryCatch(jsonlite::fromJSON(reply_text), error = function(e) NULL)
   }
-  error_message <- reply$message
-  status <- reply$status
-  list(
-    message = if (is.character(error_message)) error_message[1],
-    status = if (length(status) == 1L) status
-  )
+  if (is.character(reply$message)) reply$message[1]
 }
 
-check_citation_is_returned <- function(
-  citation,
-  style,
+check_citation_response <- function(
+  response,
   survey_url,
   call = rlang::caller_env()
 ) {
-  # zen4R does not check the status of the request that fetches the citation:
-  # it returns the body of the reply, so a rate limit or a gateway error comes
-  # back as the text of the citation
-  reply_text <- ""
-  if (is.character(citation) && length(citation) == 1L && !is.na(citation)) {
-    reply_text <- trimws(citation)
-  }
-  if (is_citation_text(reply_text, style)) {
+  status <- httr::status_code(response)
+  reply_text <- httr::content(response, as = "text", encoding = "UTF-8")
+  if (!httr::http_error(response) && nzchar(trimws(reply_text))) {
     return(invisible(NULL))
   }
 
-  reply <- zenodo_error_reply(reply_text)
+  error_message <- zenodo_error_message(reply_text)
   cli::cli_abort(
     message = c(
       "Zenodo did not return a citation for {survey_url}.",
-      "x" = if (!is.null(reply$message)) "{reply$message}", # nolint
-      "i" = if (!is.null(reply$status)) "Status: {reply$status}." # nolint
+      "x" = if (!is.null(error_message)) "{error_message}", # nolint
+      "i" = "Status: {status}." # nolint
     ),
-    class = if (is_retryable_status(reply$status)) {
+    class = if (is_retryable_status(status)) {
       "contactsurveys_transient_error"
     },
     call = call

@@ -30,9 +30,9 @@ limit was reached, \code{get_citation()} errors rather than returning the error
 as if it were a citation.
 }
 \description{
-This is a wrapper around \code{\link[zen4R:get_citation]{zen4R::get_citation()}} with a couple of smaller
-changes. Firstly, it silences output from \code{\link[zen4R:get_citation]{zen4R::get_citation()}}, secondly
-the default citation style is "apa".
+Fetches the citation of a Zenodo record in the requested style. It makes
+the same requests as \code{\link[zen4R:get_citation]{zen4R::get_citation()}}, without its messages, and
+errors when Zenodo answers either request with an error.
 }
 \examples{
 \donttest{
